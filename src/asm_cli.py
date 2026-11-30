@@ -1,10 +1,11 @@
 """Командная строка ассемблера УВМ."""
 import argparse
 import sys
+from pathlib import Path
 
 from src.asm_parser import load_source, parse_program
-from src.errors import AppError
-from src.isa import format_fields
+from src.codec import encode
+from src.errors import AppError, AsmError
 
 EXIT_OK = 0
 EXIT_ERROR = 1
@@ -19,22 +20,35 @@ def build_parser():
     parser.add_argument("output", help="путь к двоичному файлу-результату")
     parser.add_argument(
         "-t", "--test", action="store_true",
-        help="режим тестирования: вывести результат на экран",
+        help="режим тестирования: вывести байты команд на экран",
     )
     return parser
 
 
-def print_fields(program):
-    """Вывести промежуточное представление (только этап 1)."""
-    for instruction in program:
-        print(format_fields(instruction))
+def format_bytes(data):
+    """Представить байты как '0xE6, 0x49, ...'."""
+    return ", ".join(f"0x{byte:02X}" for byte in data)
+
+
+def write_binary(path, data):
+    """Записать машинный код в двоичный файл."""
+    try:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "wb") as out:
+            out.write(data)
+    except OSError as error:
+        raise AsmError(f"не удалось записать {path}: {error}") from error
 
 
 def run(args):
-    """Ассемблировать программу."""
+    """Ассемблировать программу и записать результат."""
     program = parse_program(load_source(args.source))
+    chunks = [encode(instruction) for instruction in program]
+    write_binary(args.output, b"".join(chunks))
+    print(f"Ассемблировано команд: {len(program)}")
     if args.test:
-        print_fields(program)
+        for chunk in chunks:
+            print(format_bytes(chunk))
 
 
 def main(argv=None):
