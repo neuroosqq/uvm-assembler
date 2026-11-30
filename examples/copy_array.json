@@ -1,0 +1,13 @@
+[
+  {"op": "load", "address": 200, "value": 11},
+  {"op": "load", "address": 201, "value": 22},
+  {"op": "load", "address": 202, "value": 33},
+  {"op": "load", "address": 203, "value": 44},
+  {"op": "load", "address": 204, "value": 55},
+  {"op": "load", "address": 220, "value": 210},
+  {"op": "write", "source": 200, "offset": 0, "pointer": 220},
+  {"op": "write", "source": 201, "offset": 1, "pointer": 220},
+  {"op": "write", "source": 202, "offset": 2, "pointer": 220},
+  {"op": "write", "source": 203, "offset": 3, "pointer": 220},
+  {"op": "write", "source": 204, "offset": 4, "pointer": 220}
+]
