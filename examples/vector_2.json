@@ -1,0 +1,12 @@
+[
+  {"op": "load", "address": 200, "value": 1},
+  {"op": "load", "address": 201, "value": 2},
+  {"op": "load", "address": 202, "value": 3},
+  {"op": "load", "address": 203, "value": 4},
+  {"op": "load", "address": 204, "value": 5},
+  {"op": "popcnt", "source": 200, "target": 200},
+  {"op": "popcnt", "source": 201, "target": 201},
+  {"op": "popcnt", "source": 202, "target": 202},
+  {"op": "popcnt", "source": 203, "target": 203},
+  {"op": "popcnt", "source": 204, "target": 204}
+]
