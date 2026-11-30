@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+out/
+*.bin
+*.zip
+*.rar
+.coverage
