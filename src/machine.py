@@ -1,10 +1,18 @@
 """Интерпретатор УВМ: цикл выполнения команд."""
 from src.codec import decode
 from src.errors import VmError
-from src.isa import INSTRUCTION_SIZE, OP_LOAD, OP_READ, OP_WRITE
+from src.isa import (
+    INSTRUCTION_SIZE, OP_LOAD, OP_POPCNT, OP_READ, OP_WRITE,
+)
 from src.memory import Memory
 
 PROGRAM_START = 0
+ONE_BIT = "1"
+
+
+def popcount(value):
+    """Число единичных бит в двоичной записи числа."""
+    return bin(value).count(ONE_BIT)
 
 
 class Machine:
@@ -19,6 +27,7 @@ class Machine:
             OP_LOAD: self._load,
             OP_READ: self._read,
             OP_WRITE: self._write,
+            OP_POPCNT: self._popcnt,
         }
 
     def load_program(self, code):
@@ -60,3 +69,8 @@ class Machine:
         base = self.memory.read(fields["D"])
         value = self.memory.read(fields["B"])
         self.memory.write(base + fields["C"], value)
+
+    def _popcnt(self, fields):
+        """Унарная операция: память[C] = popcnt(память[B])."""
+        value = self.memory.read(fields["B"])
+        self.memory.write(fields["C"], popcount(value))
