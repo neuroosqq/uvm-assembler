@@ -1,0 +1,6 @@
+[
+  {"op": "load", "address": 329, "value": 400},
+  {"op": "read", "source": 952, "target": 170},
+  {"op": "write", "source": 10, "offset": 1, "pointer": 333},
+  {"op": "popcnt", "source": 482, "target": 54}
+]
